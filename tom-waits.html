@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tom Waits albums, ranked — Taylor Dinkins</title>
+  <meta name="description" content="Taylor Dinkins ranks Tom Waits's seventeen studio albums, from Closing Time to Bad as Me.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fdfdfb;
+      --text: #1f2328;
+      --muted: #5f6670;
+      --accent: #1f4e79;
+      --rule: #e4e4e0;
+      --callout: #f2f5f8;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #16181c;
+        --text: #e6e6e3;
+        --muted: #9aa0a8;
+        --accent: #7fb0e0;
+        --rule: #2c2f35;
+        --callout: #1e2228;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 56px 20px 48px;
+    }
+    h1, h2 {
+      font-family: "Source Serif 4", Georgia, serif;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+    h1 { font-size: 2rem; margin: 18px 0 8px; }
+    h2 {
+      font-size: 1.3rem;
+      margin: 44px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--rule);
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .back { font-size: 0.92rem; font-weight: 500; }
+    .meta { color: var(--muted); margin: 0; font-size: 0.95rem; }
+    .lede { font-size: 1.06rem; margin-top: 22px; }
+    .caption { color: var(--muted); font-size: 0.88rem; margin-top: 6px; }
+
+    /* Callout (same as .status on project pages) */
+    .status {
+      background: var(--callout);
+      border-left: 3px solid var(--accent);
+      padding: 14px 18px;
+      border-radius: 4px;
+      margin-top: 20px;
+    }
+    .status p { margin: 0; }
+    .status p + p, .status .actions { margin-top: 10px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    button {
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--accent);
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 4px 12px;
+      cursor: pointer;
+    }
+    button:hover { border-color: var(--accent); }
+    button:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .saved { color: var(--muted); font-size: 0.85rem; }
+
+    /* Ranking */
+    ol.ranking { list-style: none; padding: 0; margin: 0; }
+    .album {
+      display: grid;
+      grid-template-columns: 2.4rem 76px 1fr;
+      gap: 0 18px;
+      align-items: start;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--rule);
+      background: var(--bg);
+    }
+    .rank {
+      font-family: "Source Serif 4", Georgia, serif;
+      font-weight: 600;
+      font-size: 1.6rem;
+      line-height: 1;
+      color: var(--muted);
+      text-align: right;
+      padding-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+    .cover {
+      width: 76px; height: 76px;
+      border-radius: 4px;
+      object-fit: cover;
+      display: block;
+      background: var(--callout);
+    }
+    .cover.placeholder {
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid var(--rule);
+      font-family: "Source Serif 4", Georgia, serif;
+      font-weight: 600;
+      color: var(--muted);
+      font-size: 1.15rem;
+      letter-spacing: 0.02em;
+    }
+    .title { font-weight: 500; font-size: 1.05rem; line-height: 1.35; }
+    .year { color: var(--muted); font-size: 0.93rem; font-weight: 400; margin-left: 6px; }
+    .note { margin: 6px 0 0; font-size: 0.95rem; white-space: pre-line; }
+    .note:empty { display: none; }
+
+    /* Edit mode */
+    .controls { display: none; }
+    body.editing .album { grid-template-columns: 28px 2.4rem 76px 1fr; }
+    body.editing .controls {
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      padding-top: 2px;
+    }
+    .handle {
+      cursor: grab;
+      touch-action: none;
+      color: var(--muted);
+      padding: 6px 4px;
+      line-height: 0;
+    }
+    .handle:active { cursor: grabbing; }
+    .nudge {
+      border: none; background: none; padding: 0 4px;
+      color: var(--muted); font-size: 0.75rem; line-height: 1.2;
+    }
+    .nudge:hover { color: var(--accent); }
+    .album.dragging {
+      position: relative; z-index: 2;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+      border-radius: 6px;
+      background: var(--callout);
+    }
+    body.dragging-active { user-select: none; cursor: grabbing; }
+    textarea.note-input {
+      display: none;
+      width: 100%;
+      margin-top: 8px;
+      font: inherit;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 6px 10px;
+      resize: vertical;
+      min-height: 2.6em;
+    }
+    body.editing textarea.note-input { display: block; }
+    body.editing .note { display: none; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0,0,0,0); border: 0;
+    }
+
+    @media (max-width: 480px) {
+      .album { grid-template-columns: 1.8rem 56px 1fr; gap: 0 12px; }
+      body.editing .album { grid-template-columns: 24px 1.8rem 56px 1fr; }
+      .cover { width: 56px; height: 56px; }
+      .rank { font-size: 1.3rem; }
+    }
+
+    footer {
+      margin-top: 64px;
+      padding-top: 16px;
+      border-top: 1px solid var(--rule);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+
+    <a class="back" href="./">&larr; Taylor Dinkins</a>
+    <h1>Tom Waits albums, ranked</h1>
+    <p class="meta">Personal list &middot; 17 studio albums &middot; updated December 2026</p>
+
+    <p class="lede">
+      My ranking of Tom Waits's studio albums, from <em>Closing Time</em> (1973) to <em>Bad as Me</em> (2011).
+    </p>
+
+    <div class="status" id="draft-notice" hidden>
+      <p>This browser has unpublished edits to the ranking. <a href="#edit">Open the editor</a> to see them.</p>
+    </div>
+
+    <div class="status" id="editor-bar" hidden>
+      <p><b>Editing.</b> Drag the handle (or use the arrows) to reorder, and write a note under each album.
+        Changes are saved in this browser only; to publish, download the page and commit it.</p>
+      <div class="actions">
+        <button type="button" id="download">Download updated page</button>
+        <button type="button" id="copy">Copy ranking JSON</button>
+        <button type="button" id="discard">Discard edits</button>
+        <button type="button" id="done">Done</button>
+      </div>
+      <p class="saved" id="saved-msg" aria-live="polite"></p>
+    </div>
+
+    <section>
+      <h2>The ranking</h2>
+      <ol class="ranking" id="ranking"></ol>
+      <p class="caption">
+        Cover art is loaded from Apple's iTunes catalog. All rights to the music and artwork belong to the artist and labels.
+      </p>
+    </section>
+
+    <footer>
+      Last updated December 2026
+    </footer>
+
+  </main>
+
+  <!--
+    Published ranking. Order here = rank order. Edit by opening this page with #edit,
+    then "Download updated page" (or paste "Copy ranking JSON" output here).
+    Optional per album: "cover": "img/your-file.jpg" to use a local image instead of iTunes.
+  -->
+  <script id="ranking-data" type="application/json">
+[
+  { "id": "closing-time", "title": "Closing Time", "year": 1973, "note": "" },
+  { "id": "heart-of-saturday-night", "title": "The Heart of Saturday Night", "year": 1974, "note": "" },
+  { "id": "nighthawks", "title": "Nighthawks at the Diner", "year": 1975, "note": "" },
+  { "id": "small-change", "title": "Small Change", "year": 1976, "note": "" },
+  { "id": "foreign-affairs", "title": "Foreign Affairs", "year": 1977, "note": "" },
+  { "id": "blue-valentine", "title": "Blue Valentine", "year": 1978, "note": "" },
+  { "id": "heartattack-and-vine", "title": "Heartattack and Vine", "year": 1980, "note": "" },
+  { "id": "swordfishtrombones", "title": "Swordfishtrombones", "year": 1983, "note": "" },
+  { "id": "rain-dogs", "title": "Rain Dogs", "year": 1985, "note": "" },
+  { "id": "franks-wild-years", "title": "Franks Wild Years", "year": 1987, "note": "" },
+  { "id": "bone-machine", "title": "Bone Machine", "year": 1992, "note": "" },
+  { "id": "black-rider", "title": "The Black Rider", "year": 1993, "note": "" },
+  { "id": "mule-variations", "title": "Mule Variations", "year": 1999, "note": "" },
+  { "id": "alice", "title": "Alice", "year": 2002, "note": "" },
+  { "id": "blood-money", "title": "Blood Money", "year": 2002, "note": "" },
+  { "id": "real-gone", "title": "Real Gone", "year": 2004, "note": "" },
+  { "id": "bad-as-me", "title": "Bad as Me", "year": 2011, "note": "" }
+]
+  </script>
+
+  <script>
+  (function () {
+    var DRAFT_KEY = 'waits-ranking-draft-v1';
+    var COVER_KEY = 'waits-covers-v1';
+    var COVER_TTL = 30 * 24 * 3600 * 1000;
+
+    var published = JSON.parse(document.getElementById('ranking-data').textContent);
+    var byId = {};
+    published.forEach(function (a) { byId[a.id] = a; });
+
+    var list = document.getElementById('ranking');
+    var editorBar = document.getElementById('editor-bar');
+    var draftNotice = document.getElementById('draft-notice');
+    var savedMsg = document.getElementById('saved-msg');
+    var covers = {};
+
+    // ---------- storage (wrapped: storage can be unavailable) ----------
+    function load(key) {
+      try { return JSON.parse(localStorage.getItem(key)); } catch (e) { return null; }
+    }
+    function store(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); return true; } catch (e) { return false; }
+    }
+    function forget(key) { try { localStorage.removeItem(key); } catch (e) {} }
+
+    // Draft = { order: [ids], notes: {id: text} }; merged against published so added/removed albums stay consistent.
+    function currentFromDraft(draft) {
+      if (!draft || !Array.isArray(draft.order)) return clone(published);
+      var seen = {};
+      var out = [];
+      draft.order.forEach(function (id) {
+        if (byId[id] && !seen[id]) {
+          seen[id] = true;
+          var a = Object.assign({}, byId[id]);
+          if (draft.notes && typeof draft.notes[id] === 'string') a.note = draft.notes[id];
+          out.push(a);
+        }
+      });
+      published.forEach(function (a) { if (!seen[a.id]) out.push(Object.assign({}, a)); });
+      return out;
+    }
+    function clone(x) { return JSON.parse(JSON.stringify(x)); }
+    function sameAsPublished(albums) {
+      return JSON.stringify(albums.map(strip)) === JSON.stringify(published.map(strip));
+    }
+    function strip(a) { return { id: a.id, note: a.note || '' }; }
+
+    // ---------- rendering ----------
+    var albums = clone(published);
+
+    function initials(title) {
+      var words = title.split(/\s+/).filter(function (w) { return !/^(the|of|at|and|as|a)$/i.test(w); });
+      return (words[0][0] + (words[1] ? words[1][0] : '')).toUpperCase();
+    }
+
+    function coverEl(a) {
+      var src = a.cover || covers[a.id];
+      if (src) {
+        var img = document.createElement('img');
+        img.className = 'cover';
+        img.alt = 'Cover of ' + a.title;
+        img.loading = 'lazy';
+        img.src = src;
+        img.onerror = function () { img.replaceWith(placeholder(a)); };
+        return img;
+      }
+      return placeholder(a);
+    }
+    function placeholder(a) {
+      var d = document.createElement('div');
+      d.className = 'cover placeholder';
+      d.setAttribute('aria-hidden', 'true');
+      d.textContent = initials(a.title);
+      return d;
+    }
+
+    var gripSvg = '<svg width="12" height="18" viewBox="0 0 12 18" aria-hidden="true" fill="currentColor">' +
+      '<circle cx="3" cy="3" r="1.6"/><circle cx="9" cy="3" r="1.6"/><circle cx="3" cy="9" r="1.6"/>' +
+      '<circle cx="9" cy="9" r="1.6"/><circle cx="3" cy="15" r="1.6"/><circle cx="9" cy="15" r="1.6"/></svg>';
+
+    function render() {
+      list.innerHTML = '';
+      albums.forEach(function (a, i) {
+        var li = document.createElement('li');
+        li.className = 'album';
+        li.dataset.id = a.id;
+
+        var controls = document.createElement('div');
+        controls.className = 'controls';
+        controls.innerHTML =
+          '<button type="button" class="nudge" data-dir="-1" aria-label="Move ' + esc(a.title) + ' up">&#9650;</button>' +
+          '<span class="handle" title="Drag to reorder">' + gripSvg + '<span class="sr-only">Drag ' + esc(a.title) + '</span></span>' +
+          '<button type="button" class="nudge" data-dir="1" aria-label="Move ' + esc(a.title) + ' down">&#9660;</button>';
+
+        var rank = document.createElement('div');
+        rank.className = 'rank';
+        rank.textContent = i + 1;
+
+        var body = document.createElement('div');
+        body.innerHTML =
+          '<div class="title"><em>' + esc(a.title) + '</em><span class="year">' + a.year + '</span></div>' +
+          '<p class="note"></p>';
+        body.querySelector('.note').textContent = a.note || '';
+
+        var ta = document.createElement('textarea');
+        ta.className = 'note-input';
+        ta.rows = 2;
+        ta.placeholder = 'Note on ' + a.title + '…';
+        ta.setAttribute('aria-label', 'Note on ' + a.title);
+        ta.value = a.note || '';
+        ta.addEventListener('input', function () {
+          a.note = ta.value;
+          body.querySelector('.note').textContent = ta.value;
+          save();
+        });
+        body.appendChild(ta);
+
+        li.appendChild(controls);
+        li.appendChild(rank);
+        li.appendChild(coverEl(a));
+        li.appendChild(body);
+        list.appendChild(li);
+      });
+    }
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+
+    function renumber() {
+      Array.prototype.forEach.call(list.children, function (li, i) {
+        li.querySelector('.rank').textContent = i + 1;
+      });
+    }
+
+    function syncOrderFromDom() {
+      var map = {};
+      albums.forEach(function (a) { map[a.id] = a; });
+      albums = Array.prototype.map.call(list.children, function (li) { return map[li.dataset.id]; });
+      renumber();
+      save();
+    }
+
+    // ---------- saving ----------
+    var savedTimer;
+    function save() {
+      if (!editing) return;
+      var notes = {};
+      albums.forEach(function (a) { notes[a.id] = a.note || ''; });
+      var ok = sameAsPublished(albums)
+        ? (forget(DRAFT_KEY), true)
+        : store(DRAFT_KEY, { order: albums.map(function (a) { return a.id; }), notes: notes });
+      clearTimeout(savedTimer);
+      savedMsg.textContent = ok ? 'Saved in this browser.' : 'Could not save: browser storage is unavailable here.';
+      savedTimer = setTimeout(function () { savedMsg.textContent = ''; }, 2500);
+    }
+
+    // ---------- reorder: buttons ----------
+    list.addEventListener('click', function (e) {
+      var btn = e.target.closest('.nudge');
+      if (!btn) return;
+      var li = btn.closest('.album');
+      var dir = +btn.dataset.dir;
+      var target = dir < 0 ? li.previousElementSibling : li.nextElementSibling;
+      if (!target) return;
+      flip(function () {
+        if (dir < 0) list.insertBefore(li, target); else list.insertBefore(target, li);
+      });
+      syncOrderFromDom();
+      li.querySelector('.nudge[data-dir="' + dir + '"]').focus();
+    });
+
+    // ---------- reorder: pointer drag (mouse + touch) ----------
+    var drag = null;
+    list.addEventListener('pointerdown', function (e) {
+      var handle = e.target.closest('.handle');
+      if (!handle || !editing) return;
+      e.preventDefault();
+      var li = handle.closest('.album');
+      handle.setPointerCapture(e.pointerId);
+      drag = { li: li, startY: e.clientY };
+      li.classList.add('dragging');
+      document.body.classList.add('dragging-active');
+    });
+    list.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      var li = drag.li;
+      var y = e.clientY;
+      // Swap with neighbour once the pointer crosses its midpoint.
+      var prev = li.previousElementSibling, next = li.nextElementSibling;
+      var mutate = null;
+      if (prev && y < mid(prev)) mutate = function () { list.insertBefore(li, prev); };
+      else if (next && y > mid(next)) mutate = function () { list.insertBefore(next, li); };
+      if (mutate) {
+        var before = layoutTop(li);
+        flip(mutate, li);
+        drag.startY += layoutTop(li) - before; // keep the row under the pointer
+      }
+      li.style.transform = 'translateY(' + (y - drag.startY) + 'px)';
+      autoScroll(y);
+    });
+    function endDrag() {
+      if (!drag) return;
+      var li = drag.li;
+      li.style.transition = 'transform 150ms ease';
+      li.style.transform = '';
+      setTimeout(function () { li.style.transition = ''; }, 160);
+      li.classList.remove('dragging');
+      document.body.classList.remove('dragging-active');
+      drag = null;
+      syncOrderFromDom();
+    }
+    list.addEventListener('pointerup', endDrag);
+    list.addEventListener('pointercancel', endDrag);
+
+    function mid(el) { var r = el.getBoundingClientRect(); return r.top + r.height / 2; }
+    function layoutTop(el) { return el.getBoundingClientRect().top - currentShift(el); }
+    function currentShift(el) {
+      var m = /translateY\(([-\d.]+)px\)/.exec(el.style.transform || '');
+      return m ? parseFloat(m[1]) : 0;
+    }
+    function autoScroll(y) {
+      var edge = 60;
+      if (y < edge) window.scrollBy(0, -12);
+      else if (y > window.innerHeight - edge) window.scrollBy(0, 12);
+    }
+
+    // Animate siblings into their new positions (FLIP). `skip` is left alone (the dragged row).
+    function flip(mutate, skip) {
+      var items = Array.prototype.slice.call(list.children);
+      var before = new Map();
+      items.forEach(function (el) { if (el !== skip) before.set(el, el.getBoundingClientRect().top); });
+      mutate();
+      before.forEach(function (top, el) {
+        var dy = top - el.getBoundingClientRect().top;
+        if (!dy) return;
+        el.style.transition = 'none';
+        el.style.transform = 'translateY(' + dy + 'px)';
+        requestAnimationFrame(function () {
+          el.style.transition = 'transform 160ms ease';
+          el.style.transform = '';
+        });
+      });
+      renumber();
+    }
+
+    // ---------- edit mode ----------
+    var editing = false;
+    function setMode() {
+      editing = location.hash === '#edit';
+      document.body.classList.toggle('editing', editing);
+      editorBar.hidden = !editing;
+      var draft = load(DRAFT_KEY);
+      albums = editing ? currentFromDraft(draft) : clone(published);
+      draftNotice.hidden = editing || !draft;
+      render();
+    }
+    window.addEventListener('hashchange', setMode);
+
+    document.getElementById('done').addEventListener('click', function () {
+      history.pushState('', document.title, location.pathname + location.search);
+      setMode();
+    });
+    document.getElementById('discard').addEventListener('click', function () {
+      if (!confirm('Discard your edits and go back to the published ranking?')) return;
+      forget(DRAFT_KEY);
+      setMode();
+    });
+
+    function exportJson() {
+      var rows = albums.map(function (a) {
+        var o = { id: a.id, title: a.title, year: a.year, note: a.note || '' };
+        if (a.cover) o.cover = a.cover;
+        return '  ' + JSON.stringify(o).replace(/","/g, '", "').replace(/":/g, '": ').replace(/,"/g, ', "').replace(/^\{/, '{ ').replace(/\}$/, ' }');
+      });
+      return '[\n' + rows.join(',\n') + '\n]';
+    }
+
+    document.getElementById('copy').addEventListener('click', function () {
+      var text = exportJson();
+      var done = function () { flash('Copied. Paste it into the ranking-data block near the end of tom-waits.html.'); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+      } else { fallbackCopy(text); done(); }
+    });
+    function fallbackCopy(text) {
+      var ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      ta.remove();
+    }
+
+    document.getElementById('download').addEventListener('click', function () {
+      fetch(location.pathname, { cache: 'no-store' })
+        .then(function (r) { if (!r.ok) throw new Error(); return r.text(); })
+        .then(function (src) {
+          var re = /(<script id="ranking-data" type="application\/json">)[\s\S]*?(<\/script>)/;
+          if (!re.test(src)) throw new Error();
+          var out = src.replace(re, function (_, open, close) { return open + '\n' + exportJson() + '\n  ' + close; });
+          var name = location.pathname.split('/').pop() || 'tom-waits.html';
+          var a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([out], { type: 'text/html' }));
+          a.download = name;
+          document.body.appendChild(a); a.click(); a.remove();
+          flash('Downloaded ' + name + '. Replace the file in your repo and commit to publish.');
+        })
+        .catch(function () {
+          flash('Download needs the page served over http(s). Use "Copy ranking JSON" instead.');
+        });
+    });
+
+    function flash(msg) {
+      clearTimeout(savedTimer);
+      savedMsg.textContent = msg;
+      savedTimer = setTimeout(function () { savedMsg.textContent = ''; }, 6000);
+    }
+
+    // ---------- covers via iTunes Search API (JSONP: works on a static site) ----------
+    function norm(s) {
+      return s.toLowerCase()
+        .replace(/\s*[\(\[][^\)\]]*[\)\]]/g, '')
+        .replace(/&/g, 'and')
+        .replace(/[^a-z0-9]+/g, '');
+    }
+
+    function applyCovers(map) {
+      covers = map || {};
+      Array.prototype.forEach.call(list.children, function (li) {
+        var a = albums.filter(function (x) { return x.id === li.dataset.id; })[0];
+        if (!a || a.cover || !covers[a.id]) return;
+        var old = li.querySelector('.cover');
+        if (old && old.tagName !== 'IMG') old.replaceWith(coverEl(a));
+      });
+    }
+
+    function fetchCovers() {
+      var cached = load(COVER_KEY);
+      var need = published.filter(function (a) { return !a.cover; });
+      if (cached && cached.t && Date.now() - cached.t < COVER_TTL &&
+          need.every(function (a) { return a.id in cached.map; })) {
+        applyCovers(cached.map);
+        return;
+      }
+      var cb = '__waitsCovers' + Date.now();
+      var s = document.createElement('script');
+      var timer = setTimeout(cleanup, 10000);
+      function cleanup() { clearTimeout(timer); try { delete window[cb]; } catch (e) { window[cb] = undefined; } s.remove(); }
+      window[cb] = function (data) {
+        cleanup();
+        var results = (data && data.results || []).filter(function (r) {
+          return r.artistName && /^tom waits$/i.test(r.artistName.trim()) && r.artworkUrl100;
+        });
+        var map = {};
+        need.forEach(function (a) {
+          var key = norm(a.title);
+          var exact = results.filter(function (r) { return norm(r.collectionName) === key; });
+          var loose = results.filter(function (r) { return norm(r.collectionName).indexOf(key) === 0; });
+          var pick = (exact.length ? exact : loose).sort(function (x, y) {
+            return x.collectionName.length - y.collectionName.length;
+          })[0];
+          map[a.id] = pick ? pick.artworkUrl100.replace(/\/\d+x\d+bb\./, '/300x300bb.') : null;
+        });
+        store(COVER_KEY, { t: Date.now(), map: map });
+        applyCovers(map);
+      };
+      s.src = 'https://itunes.apple.com/search?term=tom+waits&entity=album&attribute=artistTerm&limit=200&country=us&callback=' + cb;
+      s.onerror = cleanup;
+      document.body.appendChild(s);
+    }
+
+    setMode();
+    fetchCovers();
+  })();
+  </script>
+</body>
+</html>
